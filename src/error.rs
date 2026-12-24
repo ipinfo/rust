@@ -146,7 +146,7 @@ impl From<reqwest::Error> for IpError {
         match err.status() {
             Some(status) => err!(
                 HTTPClientError,
-                &format!("{}: {}", status, &err.to_string())
+                &format!("{}: {}", status, err)
             ),
             None => err!(HTTPClientError, &err.to_string()),
         }
