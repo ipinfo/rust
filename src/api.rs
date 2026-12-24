@@ -458,6 +458,46 @@ pub struct IpDetailsPlus {
     pub extra: HashMap<String, Value>,
 }
 
+/// Max API Anonymous details (extends Plus).
+#[derive(Debug, Default, Deserialize, Serialize, Clone)]
+pub struct MaxAnonymous {
+    pub is_proxy: bool,
+    pub is_relay: bool,
+    pub is_tor: bool,
+    pub is_vpn: bool,
+    pub name: Option<String>,
+    pub is_res_proxy: bool,
+    pub last_seen: Option<String>,
+    pub percent_days_seen: Option<u8>,
+}
+
+/// Max API IP address lookup details.
+#[derive(Debug, Default, Deserialize, Serialize, Clone)]
+pub struct IpDetailsMax {
+    pub ip: String,
+    pub hostname: Option<String>,
+    pub geo: Option<PlusGeo>,
+    #[serde(rename = "as")]
+    pub asn: Option<PlusAS>,
+    pub mobile: Option<PlusMobile>,
+    pub anonymous: Option<MaxAnonymous>,
+    pub is_anonymous: bool,
+    pub is_anycast: bool,
+    pub is_hosting: bool,
+    pub is_mobile: bool,
+    pub is_satellite: bool,
+    pub abuse: Option<PlusAbuse>,
+    pub company: Option<PlusCompany>,
+    pub privacy: Option<PlusPrivacy>,
+    pub domains: Option<PlusDomains>,
+
+    /// If the IP Address is Bogon
+    pub bogon: Option<bool>,
+
+    #[serde(flatten)]
+    pub extra: HashMap<String, Value>,
+}
+
 /// Residential proxy detection details.
 #[derive(Debug, Default, Deserialize, Serialize, Clone)]
 pub struct ResproxyDetails {

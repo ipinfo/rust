@@ -144,10 +144,9 @@ impl From<IpErrorKind> for IpError {
 impl From<reqwest::Error> for IpError {
     fn from(err: reqwest::Error) -> Self {
         match err.status() {
-            Some(status) => err!(
-                HTTPClientError,
-                &format!("{}: {}", status, &err.to_string())
-            ),
+            Some(status) => {
+                err!(HTTPClientError, &format!("{}: {}", status, err))
+            }
             None => err!(HTTPClientError, &err.to_string()),
         }
     }

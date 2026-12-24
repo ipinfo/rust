@@ -207,6 +207,40 @@ async fn main() {
 }
 ```
 
+### Max API
+
+The library also supports the [Max API](https://ipinfo.io/developers/max-api), which provides all Plus data along with residential proxy detection. Authentication with your token is required.
+
+```rust
+use ipinfo::{IpInfoMax, IpInfoMaxConfig};
+
+#[tokio::main]
+async fn main() {
+    let config = IpInfoMaxConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+
+    let mut ipinfo = IpInfoMax::new(config)
+        .expect("should construct");
+
+    let res = ipinfo.lookup("8.8.8.8").await;
+    match res {
+        Ok(r) => {
+            println!("IP: {}", r.ip);
+            if let Some(anonymous) = r.anonymous {
+                println!("Residential Proxy: {}", anonymous.is_res_proxy);
+                println!("Last Seen: {:?}", anonymous.last_seen);
+                println!("Percent Days Seen: {:?}", anonymous.percent_days_seen);
+            }
+        },
+        Err(e) => println!("error occurred: {}", &e.to_string()),
+    }
+}
+```
+
+`last_seen` and `percent_days_seen` are not present in every response.
+
 ### Residential Proxy API
 
 The library also supports the [Residential Proxy API](https://ipinfo.io/developers/residential-proxy-api), which allows you to check if an IP address is a residential proxy. Authentication with your token is required.
